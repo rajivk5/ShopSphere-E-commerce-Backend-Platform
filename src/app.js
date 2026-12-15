@@ -5,7 +5,7 @@ const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
 const morgan = require("morgan");
 const mongoose = require("mongoose");
-
+const authRoutes = require("./modules/auth/auth.routes");
 const notFoundMiddleware = require("./middlewares/notFound.middleware");
 const errorMiddleware = require("./middlewares/error.middleware");
 
@@ -47,7 +47,7 @@ app.get("/api/v1/health", (req, res) => {
         }
     });
 });
-
+app.use("/api/v1/dev", authRoutes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
