@@ -1,130 +1,139 @@
 # ShopSphere – E-commerce Backend Platform
 
-> A production-oriented E-commerce REST API built with Node.js, Express.js, MongoDB, and Mongoose, following Modular Monolith architecture and MVC principles.
-
-**Project Type:** Backend Engineering Project  
-**Architecture:** Modular Monolith  
-**Application Pattern:** MVC + Service Layer  
-**API Style:** RESTful API  
-**API Version:** v1  
-**Database:** MongoDB  
-**Current Status:** Planning / Phase 1
+A scalable, modular e-commerce backend built with Node.js, Express.js, MongoDB, and Mongoose. The project focuses on REST API development, clean architecture, authentication, authorization, order management, payment integration, database design, testing, and production-ready engineering practices.
 
 ---
 
-# 1. Project Vision
+## 1. Project Overview
 
-ShopSphere is an e-commerce backend platform designed to support customers, administrators, product management, shopping carts, checkout, payments, inventory, and order processing.
+ShopSphere is a full-featured e-commerce backend platform designed to support customers, administrators, and store operations.
 
-The objective is to build a maintainable, secure, testable, and scalable backend system using industry-oriented engineering practices.
+The project follows a **Modular Monolith architecture** with MVC and Service Layer patterns.
 
-This project is not limited to CRUD operations.
+The goal is to build a maintainable backend by applying real-world software engineering practices rather than simply implementing CRUD APIs.
 
-It focuses on:
+### Key Objectives
 
-- Business logic implementation.
-- REST API design.
-- Database modeling.
-- Authentication and authorization.
-- Transaction management.
-- Data consistency.
-- Concurrency handling.
-- Error handling.
-- Performance optimization.
-- Automated testing.
-- Deployment and monitoring.
+- Design RESTful APIs using industry conventions.
+- Implement secure authentication and role-based authorization.
+- Build modular and maintainable application architecture.
+- Design efficient MongoDB schemas and relationships.
+- Implement product, cart, order, and payment workflows.
+- Handle inventory and transactional consistency.
+- Write unit, integration, and end-to-end tests.
+- Apply security, performance, and scalability best practices.
+- Prepare the application for production deployment.
 
-# 2. Business Requirements
+---
 
-## Customer capabilities
+## 2. Technology Stack
 
-- Register and authenticate.
-- Manage profile and addresses.
-- Browse and search products.
-- Filter and sort products.
-- Manage shopping cart.
-- Manage wishlist.
-- Place orders.
-- Make payments.
-- Track orders.
-- Cancel eligible orders.
-- Write product reviews.
-- Apply discount coupons.
+| Category | Technology |
+|---|---|
+| Runtime | Node.js |
+| Backend Framework | Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JWT |
+| Password Hashing | bcrypt |
+| Validation | Zod |
+| Image Storage | Cloudinary |
+| Caching | Redis |
+| Payment Gateway | Razorpay |
+| API Documentation | Swagger / OpenAPI |
+| Testing | Jest / Supertest |
+| Containerization | Docker |
+| CI/CD | GitHub Actions |
 
-## Administrator capabilities
+Technologies will be introduced progressively as the project develops.
 
-- Manage users.
-- Manage products.
-- Manage categories.
-- Manage product images.
-- Manage inventory.
-- Manage orders.
-- Update order status.
-- Manage coupons.
-- View business analytics.
-- Generate sales reports.
+---
 
-# 3. Architecture Decisions
+## 3. Architecture
 
-## Architecture: Modular Monolith
+### Architectural Approach
 
-The application will run as one deployable Node.js application with independently organized business modules.
+**Modular Monolith + MVC + Service Layer**
 
-Microservices will not be introduced without a concrete scaling or organizational requirement.
+ShopSphere will initially run as one deployable application while maintaining independent business modules.
 
-## Application pattern: MVC with Service Layer
+This approach provides:
+
+- Clear separation of responsibilities.
+- Easier development and debugging.
+- Independent module organization.
+- Simpler deployment and infrastructure.
+- A practical foundation for future scaling.
+
+### Request Lifecycle
+
+```text
+Client
+  |
+  v
+Express Application
+  |
+  v
+Routes
+  |
+  v
+Middlewares
+(Authentication, Validation, Authorization)
+  |
+  v
+Controller
+  |
+  v
+Service Layer
+(Business Logic)
+  |
+  v
+Model / Data Access
+  |
+  v
+MongoDB
+```
+
+### Layer Responsibilities
 
 | Layer | Responsibility |
 |---|---|
-| Routes | HTTP endpoint definitions |
+| Routes | Define API endpoints and HTTP methods |
 | Middleware | Authentication, authorization, validation |
-| Controllers | HTTP request and response handling |
-| Services | Business rules and use cases |
-| Models | Database schemas and persistence |
-| Infrastructure | Database and external integrations |
+| Controller | Handle HTTP requests and responses |
+| Service | Implement business logic |
+| Model | Define database schemas and relationships |
+| Utils | Shared helper functions |
+| Config | Application and infrastructure configuration |
 
-## Architecture principles
+Controllers should remain thin. Business logic belongs in services.
 
-- Separation of concerns.
-- Single responsibility.
-- Low coupling.
-- High cohesion.
-- Dependency management.
-- Explicit error handling.
-- Consistent API contracts.
-- Testable business logic.
+---
 
-# 4. Technology Stack
+## 4. Project Structure
 
-| Technology | Responsibility |
-|---|---|
-| Node.js | Runtime |
-| Express.js | HTTP framework |
-| MongoDB | Database |
-| Mongoose | ODM |
-| JWT | Authentication |
-| bcrypt | Password hashing |
-| Zod | Validation |
-| Redis | Caching and coordination |
-| Cloudinary | Image storage |
-| Multer | File uploads |
-| Razorpay | Payments |
-| Jest | Unit testing |
-| Supertest | Integration testing |
-| Swagger | API documentation |
-| Docker | Containerization |
-| GitHub Actions | CI/CD |
-
-# 5. Repository Structure
+The application will follow a feature-based modular structure.
 
 ```text
 shopsphere/
 │
 ├── src/
+│   │
 │   ├── config/
+│   │   ├── database.js
+│   │   ├── environment.js
+│   │   └── cloudinary.js
+│   │
+│   ├── database/
+│   │   └── indexes.js
 │   │
 │   ├── modules/
 │   │   ├── auth/
+│   │   │   ├── auth.routes.js
+│   │   │   ├── auth.controller.js
+│   │   │   ├── auth.service.js
+│   │   │   └── auth.validator.js
+│   │   │
 │   │   ├── users/
 │   │   ├── categories/
 │   │   ├── products/
@@ -138,12 +147,24 @@ shopsphere/
 │   │   └── analytics/
 │   │
 │   ├── middlewares/
-│   ├── utils/
-│   ├── constants/
-│   ├── database/
+│   │   ├── auth.middleware.js
+│   │   ├── error.middleware.js
+│   │   ├── validate.middleware.js
+│   │   └── notFound.middleware.js
+│   │
 │   ├── integrations/
+│   │   ├── payment/
+│   │   └── storage/
+│   │
 │   ├── jobs/
 │   ├── events/
+│   │
+│   ├── utils/
+│   │   ├── ApiError.js
+│   │   ├── ApiResponse.js
+│   │   └── asyncHandler.js
+│   │
+│   ├── constants/
 │   │
 │   ├── app.js
 │   └── server.js
@@ -156,42 +177,61 @@ shopsphere/
 ├── docs/
 │   ├── requirements/
 │   ├── architecture/
-│   ├── api/
 │   ├── database/
+│   ├── api/
 │   ├── adr/
 │   └── runbooks/
 │
 ├── scripts/
 ├── postman/
-├── .github/
+│
 ├── .env.example
 ├── .gitignore
 ├── package.json
+├── package-lock.json
 ├── Dockerfile
 └── README.md
 ```
 
-Each business module owns its routes, controllers, services, models, and validators.
+Each business module will own its routes, controllers, services, models, and validators.
 
-# 6. API Standards
+---
 
-Base URL:
+## 5. API Standards
+
+### Base URL
 
 ```text
-/api/v1
+http://localhost:3000/api/v1
 ```
 
-| Method | Usage |
+### HTTP Methods
+
+| Method | Purpose |
 |---|---|
 | GET | Retrieve resources |
-| POST | Create resources |
-| PUT | Replace resources |
-| PATCH | Partially update resources |
-| DELETE | Delete resources |
+| POST | Create resources or execute actions |
+| PUT | Replace an existing resource |
+| PATCH | Partially update a resource |
+| DELETE | Delete a resource |
 
-## Response contract
+### HTTP Status Codes
 
-Success:
+| Status | Description |
+|---|---|
+| 200 | OK |
+| 201 | Created |
+| 204 | No Content |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 409 | Conflict |
+| 422 | Validation Error |
+| 429 | Too Many Requests |
+| 500 | Internal Server Error |
+
+### Standard Success Response
 
 ```json
 {
@@ -201,7 +241,7 @@ Success:
 }
 ```
 
-Error:
+### Standard Error Response
 
 ```json
 {
@@ -211,432 +251,546 @@ Error:
 }
 ```
 
-API requirements:
+---
 
-- Use resource-based URLs.
-- Use correct HTTP methods.
-- Use appropriate HTTP status codes.
-- Implement pagination.
-- Implement filtering and sorting.
-- Validate request bodies and query parameters.
-- Never expose sensitive information.
-- Document APIs using OpenAPI.
+## 6. Application Modules and API Endpoints
 
-# 7. API Endpoint Registry
+All endpoints are relative to `/api/v1`.
 
-All endpoints use `/api/v1`.
+### 6.1 Authentication
 
-## 7.1 Authentication
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/auth/register` | Register a new user | Public |
+| POST | `/auth/login` | Authenticate user | Public |
+| POST | `/auth/logout` | Logout user | Authenticated |
+| POST | `/auth/refresh` | Refresh access token | Refresh token |
+| GET | `/auth/me` | Get authenticated user | Authenticated |
+| POST | `/auth/forgot-password` | Request password reset | Public |
+| POST | `/auth/reset-password` | Reset password | Public |
+| PATCH | `/auth/change-password` | Change password | Authenticated |
 
-| Method | Endpoint |
-|---|---|
-| POST | `/auth/register` |
-| POST | `/auth/login` |
-| POST | `/auth/logout` |
-| POST | `/auth/refresh` |
-| GET | `/auth/me` |
-| POST | `/auth/forgot-password` |
-| POST | `/auth/reset-password` |
-| PATCH | `/auth/change-password` |
+**Concepts to implement:**
+- Password hashing with bcrypt.
+- JWT access and refresh tokens.
+- HTTP-only cookies.
+- Token expiration and rotation.
+- Authentication middleware.
+- Secure password reset.
+- Session and token invalidation.
 
-## 7.2 Users
+### 6.2 Users
 
-| Method | Endpoint |
-|---|---|
-| GET | `/users/me` |
-| PATCH | `/users/me` |
-| GET | `/users/me/addresses` |
-| POST | `/users/me/addresses` |
-| PATCH | `/users/me/addresses/:id` |
-| DELETE | `/users/me/addresses/:id` |
-| GET | `/users` |
-| GET | `/users/:id` |
-| PATCH | `/users/:id/status` |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/users/me` | Get own profile | User |
+| PATCH | `/users/me` | Update own profile | User |
+| GET | `/users/me/addresses` | Get saved addresses | User |
+| POST | `/users/me/addresses` | Add an address | User |
+| PATCH | `/users/me/addresses/:id` | Update an address | User |
+| DELETE | `/users/me/addresses/:id` | Delete an address | User |
+| GET | `/users` | List users | Admin |
+| GET | `/users/:id` | Get user details | Admin |
+| PATCH | `/users/:id/status` | Update user status | Admin |
 
-## 7.3 Categories
+### 6.3 Categories
 
-| Method | Endpoint |
-|---|---|
-| GET | `/categories` |
-| GET | `/categories/:id` |
-| POST | `/categories` |
-| PATCH | `/categories/:id` |
-| DELETE | `/categories/:id` |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/categories` | List categories | Public |
+| GET | `/categories/:id` | Get category details | Public |
+| POST | `/categories` | Create category | Admin |
+| PATCH | `/categories/:id` | Update category | Admin |
+| DELETE | `/categories/:id` | Delete category | Admin |
 
-## 7.4 Products
+**Concepts to implement:**
+- MongoDB schema design.
+- Unique category slugs.
+- Parent-child category relationships.
+- Product-category relationships.
+- Safe category deletion.
 
-| Method | Endpoint |
-|---|---|
-| GET | `/products` |
-| GET | `/products/:id` |
-| POST | `/products` |
-| PATCH | `/products/:id` |
-| DELETE | `/products/:id` |
-| POST | `/products/:id/images` |
-| DELETE | `/products/:id/images/:imageId` |
+### 6.4 Products
 
-Product query parameters:
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/products` | List products | Public |
+| GET | `/products/:id` | Get product details | Public |
+| POST | `/products` | Create product | Admin |
+| PATCH | `/products/:id` | Update product | Admin |
+| DELETE | `/products/:id` | Delete product | Admin |
+| POST | `/products/:id/images` | Upload product images | Admin |
+| DELETE | `/products/:id/images/:imageId` | Delete product image | Admin |
+
+**Query parameters:**
 
 ```text
-?page=1&limit=10
-?search=laptop
-?category=electronics
-?minPrice=1000&maxPrice=50000
-?sortBy=price&order=asc
-?inStock=true
+GET /products?page=1&limit=10
+GET /products?search=laptop
+GET /products?category=electronics
+GET /products?minPrice=1000&maxPrice=50000
+GET /products?sortBy=price&order=asc
+GET /products?inStock=true
 ```
 
-## 7.5 Shopping Cart
-
-| Method | Endpoint |
-|---|---|
-| GET | `/cart` |
-| POST | `/cart/items` |
-| PATCH | `/cart/items/:itemId` |
-| DELETE | `/cart/items/:itemId` |
-| DELETE | `/cart` |
-
-## 7.6 Wishlist
-
-| Method | Endpoint |
-|---|---|
-| GET | `/wishlist` |
-| POST | `/wishlist/items` |
-| DELETE | `/wishlist/items/:productId` |
-
-## 7.7 Orders
-
-| Method | Endpoint |
-|---|---|
-| POST | `/orders` |
-| GET | `/orders` |
-| GET | `/orders/:id` |
-| PATCH | `/orders/:id/cancel` |
-| GET | `/admin/orders` |
-| PATCH | `/admin/orders/:id/status` |
-
-## 7.8 Payments
-
-| Method | Endpoint |
-|---|---|
-| POST | `/payments` |
-| POST | `/payments/verify` |
-| POST | `/payments/webhook` |
-| GET | `/payments/:id` |
-
-## 7.9 Reviews
-
-| Method | Endpoint |
-|---|---|
-| GET | `/products/:id/reviews` |
-| POST | `/products/:id/reviews` |
-| PATCH | `/reviews/:id` |
-| DELETE | `/reviews/:id` |
-
-## 7.10 Coupons
-
-| Method | Endpoint |
-|---|---|
-| GET | `/coupons` |
-| POST | `/coupons` |
-| POST | `/coupons/validate` |
-| PATCH | `/coupons/:id` |
-| DELETE | `/coupons/:id` |
-
-## 7.11 Inventory
-
-| Method | Endpoint |
-|---|---|
-| GET | `/inventory` |
-| GET | `/inventory/:productId` |
-| PATCH | `/inventory/:productId` |
-| GET | `/inventory/logs` |
-
-## 7.12 Analytics
-
-| Method | Endpoint |
-|---|---|
-| GET | `/admin/dashboard` |
-| GET | `/admin/reports/sales` |
-| GET | `/admin/reports/revenue` |
-| GET | `/admin/reports/orders` |
-| GET | `/admin/reports/customers` |
-| GET | `/admin/reports/products` |
-
-# 8. Engineering Milestones
-
-## Milestone 1 – Foundation
-
-- [ ] Project initialization.
-- [ ] Express configuration.
-- [ ] Database connection.
-- [ ] Environment management.
-- [ ] Modular architecture.
-- [ ] Centralized error handling.
-- [ ] Logging.
-- [ ] Health-check endpoint.
-
-**Exit criteria:** Application starts reliably and connects to MongoDB.
-
-## Milestone 2 – Identity and Access Management
-
-- [ ] User schema.
-- [ ] Registration.
-- [ ] Login.
-- [ ] Password hashing.
-- [ ] Access token.
-- [ ] Refresh token.
-- [ ] Logout.
-- [ ] Role-based authorization.
-- [ ] User management.
-
-**Exit criteria:** Authentication and permissions work correctly, including negative test cases.
-
-## Milestone 3 – Product Catalog
-
-- [ ] Category schema.
-- [ ] Category CRUD.
-- [ ] Product schema.
-- [ ] Product CRUD.
-- [ ] Search and filtering.
-- [ ] Pagination.
-- [ ] Sorting.
-- [ ] Indexing.
-- [ ] Image management.
-
-**Exit criteria:** Customers can browse products and administrators can manage the catalog.
-
-## Milestone 4 – Shopping Experience
-
-- [ ] Cart.
-- [ ] Cart quantity management.
-- [ ] Price calculation.
-- [ ] Wishlist.
-- [ ] Coupon validation.
-
-**Exit criteria:** Customer shopping workflows work with server-side validation.
-
-## Milestone 5 – Order Processing
-
-- [ ] Order schema.
-- [ ] Checkout.
-- [ ] Order snapshots.
-- [ ] Order status workflow.
-- [ ] Cancellation.
-- [ ] Inventory reservation.
-- [ ] Transaction management.
-
-**Exit criteria:** Orders maintain correct totals and stock consistency.
-
-## Milestone 6 – Payment Processing
-
-- [ ] Payment schema.
-- [ ] Razorpay integration.
-- [ ] Payment verification.
-- [ ] Webhooks.
-- [ ] Idempotency.
-- [ ] Failure handling.
-
-**Exit criteria:** Payment and order states remain consistent even after retries or webhook failures.
-
-## Milestone 7 – Customer Experience
-
-- [ ] Reviews.
-- [ ] Ratings.
-- [ ] Purchase verification.
-- [ ] Product feedback.
-- [ ] Order history.
-
-**Exit criteria:** Review and rating rules are enforced.
-
-## Milestone 8 – Administration and Analytics
-
-- [ ] Admin dashboard.
-- [ ] Revenue reports.
-- [ ] Sales reports.
-- [ ] Inventory reports.
-- [ ] Customer statistics.
-
-**Exit criteria:** Admin reports return correct aggregated results.
-
-## Milestone 9 – Production Engineering
-
-- [ ] Unit testing.
-- [ ] Integration testing.
-- [ ] E2E testing.
-- [ ] Redis.
-- [ ] Rate limiting.
-- [ ] Security review.
-- [ ] Docker.
-- [ ] CI/CD.
-- [ ] Deployment.
-- [ ] Monitoring.
-
-**Exit criteria:** Application passes release checks and has operational documentation.
-
-# 9. Engineering Documentation
-
-Maintain these documents throughout development.
-
-| Document | Location |
-|---|---|
-| Product Requirements Document | `docs/requirements/PRD.md` |
-| High-Level Design | `docs/architecture/HLD.md` |
-| Low-Level Design | `docs/architecture/LLD.md` |
-| Database Design | `docs/database/ERD.md` |
-| API Specification | `docs/api/openapi.yaml` |
-| Architecture Decisions | `docs/adr/` |
-| Test Strategy | `docs/TEST_PLAN.md` |
-| Deployment Guide | `docs/runbooks/DEPLOYMENT.md` |
-
-## Architecture Decision Records
-
-Every important architecture decision should have a record containing:
-
-- Context.
-- Problem.
-- Options considered.
-- Decision.
-- Consequences.
-- Trade-offs.
-
-Example decisions:
-
-- Why Modular Monolith instead of Microservices?
-- Why MongoDB instead of PostgreSQL?
-- Why JWT with refresh tokens?
-- Why store order product snapshots?
-- How should inventory updates handle concurrency?
-
-# 10. Non-Functional Requirements
-
-Initial engineering targets:
-
-| Area | Requirement |
-|---|---|
-| Security | Authentication and authorization on protected resources |
-| Reliability | Prevent duplicate order creation |
-| Data Integrity | Server-authoritative pricing and transactional workflows |
-| Performance | Pagination and appropriate database indexes |
-| Maintainability | Separation of concerns |
-| Scalability | Stateless application instances |
-| Observability | Structured logs and error monitoring |
-| Testability | Automated testing of critical business workflows |
-
-Performance targets will be established and verified through load testing rather than assumed.
-
-# 11. Testing Strategy
-
-Three primary testing levels:
-
-### Unit Testing
-
-Test individual services and utilities.
-
-### Integration Testing
-
-Test controllers, database operations, middleware, and external integration boundaries.
-
-### End-to-End Testing
-
-Test complete business workflows.
-
-Important scenarios:
-
-- Customer registration and login.
-- Admin-only product creation.
-- Cart quantity validation.
-- Checkout with insufficient stock.
-- Duplicate checkout requests.
-- Payment failure.
-- Duplicate webhook delivery.
-- Unauthorized order access.
-- Concurrent stock updates.
-
-# 12. Git and Code Review Standards
-
-Use feature branches.
+**Concepts to implement:**
+- Pagination.
+- Filtering and sorting.
+- Search functionality.
+- MongoDB indexing.
+- Image uploads.
+- Product variants.
+- Stock availability.
+
+### 6.5 Cart
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/cart` | Get current cart | User |
+| POST | `/cart/items` | Add product to cart | User |
+| PATCH | `/cart/items/:itemId` | Update item quantity | User |
+| DELETE | `/cart/items/:itemId` | Remove cart item | User |
+| DELETE | `/cart` | Clear cart | User |
+
+**Concepts to implement:**
+- User-cart relationship.
+- Duplicate product prevention.
+- Quantity validation.
+- Stock availability checks.
+- Server-side price calculation.
+- Cart persistence.
+
+Product prices must always be calculated using trusted database values, not client-submitted prices.
+
+### 6.6 Wishlist
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/wishlist` | Get wishlist | User |
+| POST | `/wishlist/items` | Add product to wishlist | User |
+| DELETE | `/wishlist/items/:productId` | Remove product | User |
+
+### 6.7 Orders
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/orders` | Create order | User |
+| GET | `/orders` | Get own orders | User |
+| GET | `/orders/:id` | Get order details | Owner/Admin |
+| PATCH | `/orders/:id/cancel` | Cancel order | Owner/Admin |
+| GET | `/admin/orders` | List all orders | Admin |
+| PATCH | `/admin/orders/:id/status` | Update order status | Admin |
+
+**Order statuses:**
 
 ```text
-main
-  |
-  └── develop
-        |
-        ├── feature/project-foundation
-        ├── feature/authentication
-        ├── feature/product-catalog
-        ├── feature/shopping-cart
-        ├── feature/order-management
-        └── feature/payment-integration
+Pending
+Confirmed
+Processing
+Shipped
+Delivered
+Cancelled
 ```
 
-Commit message examples:
+**Concepts to implement:**
+- Checkout workflow.
+- Cart validation.
+- Price snapshots.
+- Address snapshots.
+- Inventory reservation.
+- MongoDB transactions.
+- Order ownership.
+- Order state transitions.
+- Cancellation rules.
 
-```text
-feat: implement user registration
-feat: implement product search
-fix: prevent duplicate cart items
-test: add order integration tests
-refactor: separate product business logic
-docs: document authentication endpoints
-```
+### 6.8 Payments
 
-Before merging:
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/payments` | Initiate payment | User |
+| POST | `/payments/verify` | Verify payment | User |
+| POST | `/payments/webhook` | Receive payment events | Payment Gateway |
+| GET | `/payments/:id` | Get payment details | Owner/Admin |
 
-- [ ] Code follows architecture standards.
-- [ ] Validation exists.
-- [ ] Error handling exists.
-- [ ] Tests pass.
-- [ ] No credentials are committed.
-- [ ] No sensitive data is logged.
-- [ ] Documentation is updated.
+**Concepts to implement:**
+- Razorpay integration.
+- Payment signature verification.
+- Webhook signature verification.
+- Idempotency.
+- Payment status management.
+- Failed payment handling.
+- Order-payment synchronization.
 
-# 13. Definition of Done
+Payment success must never be trusted solely from the frontend. Verify it through the payment gateway.
 
-A feature is complete only when:
+### 6.9 Reviews and Ratings
 
-- [ ] Requirements are documented.
-- [ ] API contract is defined.
-- [ ] Database design is reviewed.
-- [ ] Business rules are implemented.
-- [ ] Authorization is verified.
-- [ ] Error handling is implemented.
-- [ ] Unit tests pass.
-- [ ] Integration tests pass.
-- [ ] Edge cases are tested.
-- [ ] API documentation is updated.
-- [ ] Code review is completed.
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/products/:id/reviews` | Get product reviews | Public |
+| POST | `/products/:id/reviews` | Create review | User |
+| PATCH | `/reviews/:id` | Update review | Owner |
+| DELETE | `/reviews/:id` | Delete review | Owner/Admin |
 
-# 14. Project Progress
+**Concepts to implement:**
+- Review ownership.
+- Rating validation.
+- Duplicate review prevention.
+- Verified purchase checks.
+- Average rating aggregation.
 
-| Milestone | Status |
-|---|---|
-| Foundation | Not Started |
-| Identity and Access | Not Started |
-| Product Catalog | Not Started |
-| Shopping Experience | Not Started |
-| Order Processing | Not Started |
-| Payment Processing | Not Started |
-| Customer Experience | Not Started |
-| Admin and Analytics | Not Started |
-| Production Engineering | Not Started |
+### 6.10 Coupons and Discounts
 
-# 15. Current Development Status
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/coupons` | List coupons | Admin |
+| POST | `/coupons` | Create coupon | Admin |
+| POST | `/coupons/validate` | Validate coupon | User |
+| PATCH | `/coupons/:id` | Update coupon | Admin |
+| DELETE | `/coupons/:id` | Delete coupon | Admin |
 
-**Current Milestone:** Milestone 1 – Foundation
+**Concepts to implement:**
+- Percentage discounts.
+- Fixed discounts.
+- Expiration dates.
+- Minimum order amount.
+- Usage limits.
+- Per-user usage limits.
 
-**Current Task:** Project initialization.
+### 6.11 Inventory Management
 
-**Next deliverable:** Project structure, Express configuration, environment management, and database connection.
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/inventory` | List inventory | Admin |
+| GET | `/inventory/:productId` | Get product inventory | Admin |
+| PATCH | `/inventory/:productId` | Update stock | Admin |
+| GET | `/inventory/logs` | Get inventory history | Admin |
+
+**Concepts to implement:**
+- Atomic stock updates.
+- Stock reservation.
+- Inventory logs.
+- Concurrent purchase handling.
+- Low-stock alerts.
+- Inventory consistency.
+
+### 6.12 Admin Analytics
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/admin/dashboard` | Dashboard summary | Admin |
+| GET | `/admin/reports/sales` | Sales report | Admin |
+| GET | `/admin/reports/revenue` | Revenue report | Admin |
+| GET | `/admin/reports/orders` | Order report | Admin |
+| GET | `/admin/reports/customers` | Customer report | Admin |
+| GET | `/admin/reports/products` | Product report | Admin |
+
+**Concepts to implement:**
+- MongoDB aggregation pipeline.
+- `$match`, `$group`, `$lookup`.
+- `$sort` and `$project`.
+- Date-range filtering.
+- Sales and revenue calculations.
 
 ---
 
-## Project Philosophy
+## 7. Development Roadmap
 
-Build software that is understandable, maintainable, secure, testable, and reliable.
+Development will follow a milestone-based approach. Each milestone should be completed, tested, and reviewed before moving to the next.
 
-Do not implement features just to complete endpoints.
+| Phase | Module | Main Deliverables |
+|---|---|---|
+| 01 | Project Foundation | Express setup, MongoDB connection, middleware, error handling |
+| 02 | Authentication | Registration, login, JWT, password hashing |
+| 03 | Authorization | Authentication middleware, roles, permissions |
+| 04 | User Management | Profiles and address management |
+| 05 | Categories | Category CRUD and relationships |
+| 06 | Products | Product CRUD, filtering, pagination, search |
+| 07 | Cart | Cart operations and price validation |
+| 08 | Wishlist | Wishlist management |
+| 09 | Orders | Checkout and order lifecycle |
+| 10 | Inventory | Stock management and reservation |
+| 11 | Payments | Razorpay integration and webhooks |
+| 12 | Coupons | Discount and coupon validation |
+| 13 | Reviews | Ratings and reviews |
+| 14 | Analytics | Admin reports and dashboard |
+| 15 | Testing | Unit, integration, and E2E tests |
+| 16 | Optimization | Redis, indexes, rate limiting |
+| 17 | Deployment | Docker, CI/CD, deployment, monitoring |
 
-Understand the requirements, evaluate trade-offs, document decisions, implement carefully, test failure scenarios, and review the result.
+---
 
-**The objective is to develop senior-level engineering habits while building a complete e-commerce backend.**
+## 8. Engineering Standards
+
+The project will follow these development standards.
+
+### Code Quality
+
+- Keep controllers thin.
+- Put business logic in service files.
+- Use reusable middleware.
+- Avoid duplicated code.
+- Use meaningful variable and function names.
+- Keep modules independent.
+- Handle asynchronous errors consistently.
+- Use environment variables for configuration.
+
+### Database Standards
+
+- Design schemas before implementation.
+- Add indexes based on query patterns.
+- Use references where appropriate.
+- Avoid unnecessary database queries.
+- Validate relationships.
+- Use transactions for operations requiring atomic consistency.
+- Never trust sensitive client-submitted values.
+
+### API Standards
+
+- Follow REST conventions.
+- Use consistent response structures.
+- Validate request bodies and query parameters.
+- Return appropriate HTTP status codes.
+- Implement pagination for collection endpoints.
+- Document APIs using OpenAPI.
+
+### Security Standards
+
+- Hash passwords using bcrypt.
+- Use short-lived access tokens.
+- Secure refresh-token handling.
+- Use HTTP-only cookies where appropriate.
+- Validate and sanitize inputs.
+- Implement role-based access control.
+- Add rate limiting.
+- Protect against NoSQL injection.
+- Configure CORS carefully.
+- Never expose secrets in source code or logs.
+
+---
+
+## 9. Testing Strategy
+
+Testing will be introduced throughout development, not only at the end.
+
+| Testing Type | Purpose |
+|---|---|
+| Unit Testing | Test individual functions and services |
+| Integration Testing | Test interactions between modules and database |
+| End-to-End Testing | Test complete API workflows |
+| Security Testing | Validate authentication and authorization |
+| Performance Testing | Identify bottlenecks under load |
+
+### Important Test Scenarios
+
+- Invalid registration data.
+- Duplicate email registration.
+- Incorrect login credentials.
+- Expired access token.
+- Unauthorized admin access.
+- Product not found.
+- Insufficient inventory.
+- Invalid coupon.
+- Duplicate payment webhook.
+- Failed payment.
+- Concurrent order creation.
+- Unauthorized order cancellation.
+
+---
+
+## 10. Environment Configuration
+
+Create a `.env` file locally.
+
+Example `.env.example`:
+
+```env
+NODE_ENV=development
+PORT=3000
+
+MONGODB_URI=
+
+JWT_ACCESS_SECRET=
+JWT_REFRESH_SECRET=
+
+ACCESS_TOKEN_EXPIRY=15m
+REFRESH_TOKEN_EXPIRY=7d
+
+CLIENT_URL=
+
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+
+REDIS_URL=
+```
+
+Never commit the actual `.env` file or credentials to GitHub.
+
+---
+
+## 11. Git Workflow
+
+Use a structured branching strategy.
+
+| Branch | Purpose |
+|---|---|
+| `main` | Stable production-ready code |
+| `develop` | Integration branch |
+| `feature/*` | New functionality |
+| `fix/*` | Bug fixes |
+| `refactor/*` | Code improvements |
+
+### Commit Convention
+
+```text
+feat: add user registration
+fix: handle invalid login credentials
+refactor: separate order business logic
+test: add product service tests
+docs: update API documentation
+chore: configure development environment
+```
+
+### Development Workflow
+
+1. Create a feature branch.
+2. Implement the functionality.
+3. Write relevant tests.
+4. Review code and edge cases.
+5. Update documentation.
+6. Merge into `develop`.
+7. Merge stable releases into `main`.
+
+---
+
+## 12. Technical Documentation
+
+Maintain separate documentation for important engineering decisions.
+
+| Document | Location | Purpose |
+|---|---|---|
+| Product Requirements | `docs/requirements/PRD.md` | Define features and requirements |
+| High-Level Design | `docs/architecture/HLD.md` | Define overall architecture |
+| Low-Level Design | `docs/architecture/LLD.md` | Define module-level design |
+| Database Design | `docs/database/ERD.md` | Define collections and relationships |
+| API Documentation | `docs/api/openapi.yaml` | Document API contracts |
+| Architecture Decisions | `docs/adr/` | Record technical decisions |
+| Test Plan | `docs/TEST_PLAN.md` | Define testing strategy |
+| Deployment Guide | `docs/runbooks/DEPLOYMENT.md` | Document deployment procedures |
+
+---
+
+## 13. Definition of Done
+
+A feature is considered complete only when:
+
+- [ ] Requirements are understood.
+- [ ] API contract is documented.
+- [ ] Database design is reviewed.
+- [ ] Business logic is implemented.
+- [ ] Input validation is implemented.
+- [ ] Authentication and authorization are verified.
+- [ ] Error handling is implemented.
+- [ ] Unit tests are written.
+- [ ] Integration tests are written where applicable.
+- [ ] Edge cases are covered.
+- [ ] API documentation is updated.
+- [ ] Code review is completed.
+
+---
+
+## 14. Project Progress
+
+Update this section as development progresses.
+
+| Phase | Module | Status |
+|---|---|---|
+| 01 | Project Foundation | Not Started |
+| 02 | Authentication | Not Started |
+| 03 | Authorization | Not Started |
+| 04 | User Management | Not Started |
+| 05 | Categories | Not Started |
+| 06 | Products | Not Started |
+| 07 | Cart | Not Started |
+| 08 | Wishlist | Not Started |
+| 09 | Orders | Not Started |
+| 10 | Inventory | Not Started |
+| 11 | Payments | Not Started |
+| 12 | Coupons | Not Started |
+| 13 | Reviews | Not Started |
+| 14 | Analytics | Not Started |
+| 15 | Testing | Not Started |
+| 16 | Optimization | Not Started |
+| 17 | Deployment | Not Started |
+
+---
+
+## 15. Learning Outcomes
+
+By completing ShopSphere, the project will demonstrate practical knowledge of:
+
+- Node.js and Express.js backend development.
+- MVC and Service Layer architecture.
+- Modular Monolith architecture.
+- REST API design.
+- Authentication and authorization.
+- JWT and secure cookie handling.
+- MongoDB schema design and indexing.
+- Mongoose relationships and aggregation.
+- E-commerce checkout workflows.
+- Payment gateway integration.
+- Inventory consistency and concurrency.
+- API testing and debugging.
+- Redis caching.
+- Docker and CI/CD.
+- Production deployment and monitoring.
+
+---
+
+## 16. Project Repository
+
+GitHub: https://github.com/rajivk5/ShopSphere-E-commerce-Backend-Platform
+
+---
+
+## 17. Development Philosophy
+
+ShopSphere is being developed as an engineering project, not just an API implementation exercise.
+
+Every major feature should follow this workflow:
+
+```text
+Understand Requirements
+        |
+        v
+Design Architecture
+        |
+        v
+Design Database
+        |
+        v
+Define API Contracts
+        |
+        v
+Implement Business Logic
+        |
+        v
+Write Tests
+        |
+        v
+Review and Refactor
+        |
+        v
+Update Documentation
+        |
+        v
+Complete Feature
+```
+
+The primary objective is to understand why a particular engineering decision is made, what alternatives exist, and what trade-offs are involved.
+
+**Build it step by step. Design before implementation. Test before completion. Document important decisions.**
