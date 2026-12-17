@@ -6,15 +6,15 @@ const accessCookieOptions = {
     secure: isProduction,
     sameSite: "lax",
     path: "/",
-    maxAge: 15 * 60 * 1000
-};
+    maxAge: 24 * 60 * 60 * 1000 // 1 day
+};  
 
 const refreshCookieOptions = {
     httpOnly: true,
     secure: isProduction,
     sameSite: "lax",
     path: "/api/v1/auth",
-    maxAge: 7 * 24 * 60 * 60 * 1000
+    maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
 };
 
 module.exports = {

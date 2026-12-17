@@ -14,6 +14,7 @@ const authMiddleware = require("./middlewares/auth.middleware");
 const userRoutes = require("./modules/user/user.routes");
 
 const authorizeRoles = require("./middlewares/authorizeRoles.middleware");
+const categoryRoutes = require("./modules/category/category.routes");
 
 const app = express();
 
@@ -96,6 +97,11 @@ app.use("/api/v1/users", userRoutes);
 if (process.env.NODE_ENV === "development") {
     app.use("/api/v1/dev", authRoutes);
 }
+
+
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/categories", categoryRoutes);
 
 
 app.use(notFoundMiddleware);

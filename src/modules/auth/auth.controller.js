@@ -284,9 +284,7 @@ const logout = async (req, res) => {
         message: "Logged out successfully"
     });
 };
-// ============================================
-// EXPORT CONTROLLERS
-// ============================================
+
 
 module.exports = {
     testSendOTP,

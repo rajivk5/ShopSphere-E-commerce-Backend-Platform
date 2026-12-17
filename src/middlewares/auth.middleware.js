@@ -50,7 +50,6 @@ const authMiddleware = async (req, res, next) => {
     // 5. Attach authenticated user to request
     req.user = user;
 
-    // 6. Continue to the next middleware/controller
     next();
 };
 
